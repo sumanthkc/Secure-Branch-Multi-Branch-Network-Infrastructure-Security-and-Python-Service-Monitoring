@@ -1,0 +1,107 @@
+R1-HQ>enable
+R1-HQ#show running-config
+Building configuration...
+
+Current configuration : 1396 bytes
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname R1-HQ
+!
+!
+!
+!
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+username admin privilege 15 secret 5 $1$mERr$Ae1dzOtJVTJ71iYOMbK8v.
+!
+!
+license udi pid CISCO2911/K9 sn FTX15247J5U-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip ssh version 2
+ip domain-name securebranch.local
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0
+ ip address 10.0.13.1 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ ip address 10.0.12.1 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2.10
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+!
+interface GigabitEthernet0/2.20
+ encapsulation dot1Q 20
+ ip address 192.168.11.1 255.255.255.0
+ ip access-group FINANCE-RESTRICTION in
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+ip classless
+ip route 192.168.20.0 255.255.255.0 10.0.12.2 
+ip route 192.168.30.0 255.255.255.0 10.0.13.2 
+ip route 192.168.21.0 255.255.255.0 10.0.12.2 
+ip route 192.168.31.0 255.255.255.0 10.0.13.2 
+!
+ip flow-export version 9
+!
+!
+ip access-list extended FINANCE-RESTRICTION
+ deny ip 192.168.11.0 0.0.0.255 192.168.21.0 0.0.0.255
+ permit ip any any
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login local
+ transport input ssh
+!
+!
+!
+end
